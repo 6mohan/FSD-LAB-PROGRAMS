@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print 1 to 10 Using Loops</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #89f7fe, #66a6ff);
+      text-align: center;
+      padding-top: 80px;
+      color: #333;
+    }
+
+    h2 {
+      background-color: #fff;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    button {
+      padding: 8px 16px;
+      margin: 10px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 30px;
+      background-color: #fff;
+      display: inline-block;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Print Numbers 1 to 10 Using Loops</h2>
+  <br><br>
+
+  <button onclick="printForLoop()">Using for Loop</button>
+  <button onclick="printWhileLoop()">Using while Loop</button>
+  <button onclick="printDoWhileLoop()">Using do-while Loop</button>
+
+  <div id="result"></div>
+
+  <script>
+    function printForLoop() {
+      let output = "<strong>Using for loop:</strong><br>";
+      for (let i = 1; i <= 10; i++) {
+        output += i + " ";
+      }
+      document.getElementById("result").innerHTML = output;
+    }
+
+    function printWhileLoop() {
+      let i = 1;
+      let output = "<strong>Using while loop:</strong><br>";
+      while (i <= 10) {
+        output += i + " ";
+        i++;
+      }
+      document.getElementById("result").innerHTML = output;
+    }
+
+    function printDoWhileLoop() {
+      let i = 1;
+      let output = "<strong>Using do-while loop:</strong><br>";
+      do {
+        output += i + " ";
+        i++;
+      } while (i <= 10);
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Box Model Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 50px;
+    }
+
+    .box {
+      width: 200px;               
+      padding: 20px;                
+      border: 5px solid #0077cc; 
+      margin: 30px auto;           
+      background-color: #ffcc99;    
+      color: #333;
+      font-weight: bold;
+    }
+    .label {
+      font-size: 14px;
+      margin-top: 5px;
+      color: #555;
+    }
+    .outer-box {
+      width: 250px;
+      margin: 40px auto;
+      padding: 30px;
+      border: 5px dashed #ff6600;
+      background-color: #ffe6cc;
+      text-align: center;
+    }
+
+    .inner-box {
+      width: 150px;
+      padding: 15px;
+      border: 3px solid #0066cc;
+      background-color: #99ccff;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CSS Box Model Demonstration</h1>
+  <div class="box">
+    Content Area
+    <div class="label">Content</div>
+  </div>
+  <div class="label">Padding: 20px</div>
+  <div class="label">Border: 5px solid #0077cc</div>
+  <div class="label">Margin: 30px</div>
+  <div class="outer-box">
+    Outer Box (Margin + Padding + Border)
+    <div class="inner-box">
+      Inner Box (Content + Padding + Border)
+    </div>
+  </div>
+
+</body>
+</html>

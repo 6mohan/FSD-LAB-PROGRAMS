@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Example</title>
+
+    <!-- Internal CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+            text-align: center;
+            padding: 50px;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #4B0082;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #0077cc;
+            color: white;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+            transform: scale(1.05);
+        }
+    </style>
+
+    <!-- Internal JavaScript -->
+    <script>
+        function internalFunction() {
+            alert("This is an Internal JavaScript function!");
+        }
+    </script>
+</head>
+<body>
+    <h1>JavaScript Embedding Example</h1>
+    <p>Click the buttons below to run internal and external JavaScript functions.</p>
+
+    <button onclick="internalFunction()">Run Internal JavaScript</button>
+    <br>
+    <button onclick="externalFunction()">Run External JavaScript</button>
+
+    <!-- External JavaScript -->
+    <script src="a.js"></script>
+</body>
+</html>

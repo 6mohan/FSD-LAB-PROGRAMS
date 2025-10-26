@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tilted Fixed Background Image</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 200vh; 
+      position: relative;
+      background-color: #f0f0f0;
+    }
+    body::before {
+      content: "";
+      position: fixed;           
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-10deg);
+      width: 120%;
+      height: 120%;
+      background-image: url('https://picsum.photos/800/600');
+      background-size: cover;     
+      background-repeat: no-repeat;
+      background-position: center; 
+      z-index: -1;
+      opacity: 0.7;             
+    }
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #333;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <h1>Tilted Fixed Background Image</h1>
+    <p>
+      Scroll down this page to see the background image staying fixed. 
+      The image is tilted horizontally and positioned halfway down the page. 
+      You can replace the background image URL with your own.
+    </p>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+      Phasellus imperdiet, nulla et dictum interdum, nisi lorem egestas odio, 
+      vitae scelerisque enim ligula venenatis dolor.
+    </p>
+    <p>
+      Scroll more to see how the content moves over the tilted background.
+    </p>
+  </div>
+
+</body>
+</html>

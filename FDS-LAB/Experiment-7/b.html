@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Window Object Demo</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      padding: 40px;
+      line-height: 1.6;
+      transition: background-color 0.3s ease;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+    button {
+      display: block;
+      margin: 0 auto;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+      background-color: #2980b9;
+      transform: scale(1.05);
+    }
+    .output {
+      margin-top: 25px;
+      padding: 20px;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      background: #e9f7ef;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 16px;
+    }
+
+    strong {
+      color: #1a5276;
+    }
+    .highlight {
+      background-color: #fffbea;
+      border-left: 5px solid #f1c40f;
+      padding: 15px;
+      margin-top: 10px;
+      border-radius: 6px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h2>💻 JavaScript Window Object Demo</h2>
+  <button onclick="showWindowInfo()">Show Window Info</button>
+
+  <div class="output" id="output"></div>
+
+  <script>
+    function showWindowInfo() {
+      let out = document.getElementById("output");
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let url = window.location.href;
+      let domain = window.location.hostname;
+      let screenWidth = window.screen.width;
+      let screenHeight = window.screen.height;
+
+      out.innerHTML = `
+        <strong>Window Inner Size:</strong> ${width} x ${height}px<br>
+        <strong>Current URL:</strong> ${url}<br>
+        <strong>Domain:</strong> ${domain}<br>
+        <strong>Screen Resolution:</strong> ${screenWidth} x ${screenHeight}px<br><br>
+      `;
+      alert("This is an alert using window.alert()");
+      let proceed = confirm("Do you want to continue?");
+      let name = prompt("Enter your name:");
+
+      out.innerHTML += `
+        <div class="highlight">
+          <strong>Confirmation:</strong> ${proceed ? "✅ Yes" : "❌ No"}<br>
+          <strong>Name Entered:</strong> ${name ? name : "(No name entered)"}<br>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

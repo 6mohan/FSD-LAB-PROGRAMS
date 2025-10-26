@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Document Object Demo</title>
+  <style>
+      body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      margin: 40px;
+      line-height: 1.6;
+      transition: background-color 0.5s ease;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #34495e;
+    }
+
+    p {
+      font-size: 18px;
+      background-color: #ecf0f1;
+      padding: 15px;
+      border-left: 5px solid #3498db;
+      border-radius: 6px;
+      max-width: 600px;
+      margin: 10px auto;
+      text-align: center;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+      transform: scale(1.05);
+    }
+    #output {
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 15px;
+      margin-top: 15px;
+      max-width: 600px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    hr {
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Document Object Example</h1>
+  <p id="info">This paragraph will be modified using JavaScript.</p>
+
+  <div style="text-align:center;">
+    <button onclick="showDocumentInfo()">Show Document Info</button>
+    <button onclick="changeContent()">Change Content</button>
+    <button onclick="changeBackground()">Change Background Color</button>
+  </div>
+
+  <hr>
+  <h2>Document Properties:</h2>
+  <div id="output"></div>
+
+  <script>
+      function showDocumentInfo() {
+      let info = "<ul>";
+      info += "<li><b>Title:</b> " + document.title + "</li>";
+      info += "<li><b>URL:</b> " + document.URL + "</li>";
+      info += "<li><b>Domain:</b> " + document.domain + "</li>";
+      info += "<li><b>Last Modified:</b> " + document.lastModified + "</li>";
+      info += "</ul>";
+      document.getElementById("output").innerHTML = info;
+    }
+    function changeContent() {
+      document.getElementById("info").innerHTML = 
+        "✅ The paragraph content has been changed using <b>document.getElementById()</b>!";
+    }
+    function changeBackground() {
+      document.body.style.backgroundColor = "lightyellow";
+    }
+  </script>
+</body>
+</html>

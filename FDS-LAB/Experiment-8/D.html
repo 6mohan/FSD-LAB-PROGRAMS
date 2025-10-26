@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display Data Using Loops</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      text-align: center;
+      padding-top: 80px;
+      color: #333;
+    }
+
+    h2 {
+      background-color: #fff;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    button {
+      padding: 8px 16px;
+      margin: 10px;
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #cc5200;
+    }
+
+    #result {
+      margin-top: 30px;
+      background-color: #fff;
+      display: inline-block;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+      font-size: 18px;
+      line-height: 1.6;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Display Data Using for-in, forEach, and for-of Loops</h2>
+  <br><br>
+
+  <button onclick="showForIn()">Using for-in</button>
+  <button onclick="showForEach()">Using forEach</button>
+  <button onclick="showForOf()">Using for-of</button>
+
+  <div id="result"></div>
+
+  <script>
+    const student = {
+      name: "Narasimha",
+      age: 20,
+      course: "B.Tech",
+      city: "Tadepalligudem"
+    };
+
+
+    const fruits = ["Grapes", "Strawberry", "Blueberry", "Cherry"];
+
+    function showForIn() {
+      let output = "<strong>Using for-in (Object):</strong><br>";
+      for (let key in student) {
+        output += key + ": " + student[key] + "<br>";
+      }
+      document.getElementById("result").innerHTML = output;
+    }
+    function showForEach() {
+      let output = "<strong>Using forEach (Array):</strong><br>";
+      fruits.forEach(function(item, index) {
+        output += (index + 1) + ". " + item + "<br>";
+      });
+      document.getElementById("result").innerHTML = output;
+    }
+
+    function showForOf() {
+      let output = "<strong>Using for-of (Array):</strong><br>";
+      for (let fruit of fruits) {
+        output += fruit + "<br>";
+      }
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+</body>
+</html>

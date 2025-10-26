@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display Months Using Switch Case</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      text-align: center;
+      padding-top: 100px;
+      color: #333;
+    }
+
+    h2 {
+      background-color: #fff;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    input {
+      padding: 8px;
+      width: 120px;
+      border: 2px solid #ff6600;
+      border-radius: 6px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      padding: 8px 16px;
+      margin-left: 10px;
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #cc5200;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #222;
+      background-color: #fff;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h2>Display Months Using Switch Case</h2>
+  <br><br>
+
+  <label>Enter month number (1-12): </label>
+  <input type="number" id="month" min="1" max="12">
+  <button onclick="showMonth()">Show Month</button>
+
+  <p id="result"></p>
+
+  <script>
+    function showMonth() {
+      let month = parseInt(document.getElementById("month").value);
+      let monthName;
+
+      switch (month) {
+        case 1:
+          monthName = "January";
+          break;
+        case 2:
+          monthName = "February";
+          break;
+        case 3:
+          monthName = "March";
+          break;
+        case 4:
+          monthName = "April";
+          break;
+        case 5:
+          monthName = "May";
+          break;
+        case 6:
+          monthName = "June";
+          break;
+        case 7:
+          monthName = "July";
+          break;
+        case 8:
+          monthName = "August";
+          break;
+        case 9:
+          monthName = "September";
+          break;
+        case 10:
+          monthName = "October";
+          break;
+        case 11:
+          monthName = "November";
+          break;
+        case 12:
+          monthName = "December";
+          break;
+        default:
+          monthName = "Invalid input! Please enter a number between 1 and 12.";
+      }
+
+      document.getElementById("result").innerHTML = "Month: " + monthName;
+    }
+  </script>
+</body>
+</html>

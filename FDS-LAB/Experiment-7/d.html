@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Object Demo</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f4f6f7;
+      color: #2c3e50;
+      margin: 40px;
+      line-height: 1.6;
+    }
+    h2 {
+      text-align: center;
+      color: #1a5276;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    #output {
+      background-color: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 16px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    b {
+      color: #3498db;
+    }
+    #output::before {
+      content: "🔹 Math Object Calculations:";
+      display: block;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #2e86c1;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h2>🧮 JavaScript Math Object Demo</h2>
+  <div id="output"></div>
+
+  <script>
+    let output = document.getElementById("output");
+    let num = 7.25;
+
+    output.innerHTML += "<b>Number:</b> " + num + "<br>";
+    output.innerHTML += "<b>Math.PI:</b> " + Math.PI + "<br>";
+    output.innerHTML += "<b>Math.E:</b> " + Math.E + "<br>";
+    output.innerHTML += "<b>Round:</b> " + Math.round(num) + "<br>";
+    output.innerHTML += "<b>Floor:</b> " + Math.floor(num) + "<br>";
+    output.innerHTML += "<b>Ceil:</b> " + Math.ceil(num) + "<br>";
+    output.innerHTML += "<b>Square Root:</b> " + Math.sqrt(64) + "<br>";
+    output.innerHTML += "<b>Power (2³):</b> " + Math.pow(2, 3) + "<br>";
+    output.innerHTML += "<b>Absolute Value:</b> " + Math.abs(-15) + "<br>";
+    output.innerHTML += "<b>Random Number:</b> " + Math.random().toFixed(4) + "<br>";
+  </script>
+</body>
+</html>

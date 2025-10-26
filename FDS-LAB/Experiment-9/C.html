@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form Validation</title>
+
+  <!-- CSS Styles -->
+  <style>
+    /* Body Styling */
+    body { 
+      font-family: Arial, sans-serif; 
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee); 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      height: 100vh; 
+      margin: 0; 
+    }
+
+    /* Container / Form Box */
+    .container {
+      background-color: #fff; 
+      padding: 30px 40px; 
+      border-radius: 12px; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+      width: 350px; 
+      text-align: center;
+    }
+
+    /* Form Heading */
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    /* Input Fields */
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+      font-size: 16px;
+      outline: none;
+    }
+
+    /* Button Styling */
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background-color: #0077cc;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    /* Message Styling */
+    .error { 
+      color: red; 
+      margin-top: 15px; 
+      font-weight: bold;
+    }
+
+    .success { 
+      color: green; 
+      margin-top: 15px; 
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Form Container -->
+  <div class="container">
+    <h1>Registration Form</h1>
+
+    <!-- Registration Form -->
+    <form id="registrationForm">
+      <input type="text" id="name" placeholder="Enter Name"><br>
+      <input type="text" id="mobile" placeholder="Enter Mobile Number"><br>
+      <input type="email" id="email" placeholder="Enter Email"><br>
+      <button type="submit">Register</button>
+      <div id="message"></div>
+    </form>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Get the form element
+    const form = document.getElementById("registrationForm");
+
+    // Add submit event listener
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent page reload
+      validateForm();        // Call validation function
+    });
+
+    // Function to validate form fields
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const messageDiv = document.getElementById("message");
+
+      // Name validation: starts with letter, min 6 characters, alphanumeric only
+      const nameRegex = /^[A-Za-z][A-Za-z0-9]{5,}$/;
+      if (!nameRegex.test(name)) {
+        messageDiv.innerHTML = "<span class='error'>Invalid Name! Must start with a letter, at least 6 characters, alphanumeric only.</span>";
+        return false;
+      }
+
+      // Mobile validation: exactly 10 digits
+      const mobileRegex = /^[0-9]{10}$/;
+      if (!mobileRegex.test(mobile)) {
+        messageDiv.innerHTML = "<span class='error'>Invalid Mobile! Must be exactly 10 digits.</span>";
+        return false;
+      }
+
+      // Email validation: basic format xxxxx@xxxx.xxx
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(email)) {
+        messageDiv.innerHTML = "<span class='error'>Invalid Email! Must be in format xxxxx@xxxx.xxx</span>";
+        return false;
+      }
+
+      // If all validations pass
+      messageDiv.innerHTML = "<span class='success'>Registration Successful ✅</span>";
+      return true;
+    }
+  </script>
+
+</body>
+</html>
